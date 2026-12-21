@@ -1,3 +1,4 @@
-mediapipe==0.10.14
-opencv-python
-numpy
+mediapipe==0.10.21
+opencv-contrib-python==4.10.0.84
+numpy==1.26.4
+ipykernel==6.29.5

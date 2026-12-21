@@ -1,137 +1,155 @@
-# Push-Up Analyzer (MediaPipe Pose Estimation) — Session 21
+# Push-Up Analyzer — MediaPipe Pose Estimation
 
----
+> Session 21 — Computer Vision / Pose Estimation
+>
+> Developed by Atefeh Amjadian
 
-> ## 📌 Overview
->
-> This project implements **Push-Up exercise detection** using **MediaPipe Pose Estimation**.
-> The system counts repetitions, checks body form, and avoids false positives
-> by verifying that the user is actually in a push-up position.
->
-> The implementation is designed as a **product-oriented prototype**
-> with real-time feedback and a clear user interface.
+## Overview
 
----
+A real-time computer vision project that uses MediaPipe Pose
+to detect push-up movements, count repetitions, and provide
+basic body alignment feedback.
 
-> ## ✨ Features
->
-> - Real-time pose estimation using webcam
-> - Push-Up repetition counting (UP/DOWN state machine)
-> - Body form feedback (body alignment)
-> - Push-up position gate to prevent false counting
-> - Adaptive LEFT/RIGHT body-side selection based on landmark visibility
-> - Visual overlay with angles and status
+## Features
 
----
+- Real-time webcam analysis
+- Video file input support
+- Automatic push-up repetition counting
+- Elbow and body angle visualization
+- Adaptive left/right body-side selection
+- Basic form feedback
+- Push-up position detection
 
-> ## 🎥 Demo
->
-> **Image**
->
-> ![Push-Up Demo](assets/demo.jpg)
->
-> **Video**
->
-> See `assets/demo.mp4`
+## Demo
 
----
+![Push-Up Analyzer Demo](assets/demo.jpg)
 
-> ## 🧠 How It Works
->
-> ### 1️⃣ Adaptive Body-Side Selection
-> The system automatically selects the body side (**LEFT** or **RIGHT**)
-> with higher landmark visibility.
-> This improves robustness under partial occlusion,
-> camera angle changes, and screen-recorded videos.
->
-> ---
->
-> ### 2️⃣ Push-Up Position Gate
-> Repetition counting is enabled only when the user is
-> detected to be in a real push-up posture:
->
-> - Body is approximately horizontal (shoulder and hip at similar height)
-> - Hands are positioned under shoulders
-> - Key landmarks are visible
->
-> This prevents false positives when the user is sitting or waving arms.
->
-> ---
->
-> ### 3️⃣ Rep Counting Logic
-> Elbow angle is computed using **Shoulder–Elbow–Wrist**:
->
-> - Elbow angle < 90° → **DOWN** position
-> - Elbow angle > 160° after DOWN → **one repetition counted**
->
-> ---
->
-> ### 4️⃣ Form Check
-> Body alignment is evaluated using **Shoulder–Hip–Knee** angle:
->
-> - ≥ 160° → ✅ Good form
-> - < 160° → ❌ Bad form (body not straight)
+[Watch or download the demo video](assets/demo.mp4)
 
----
+## Technologies
 
-> ## ⚙️ Installation
->
-> It is recommended to use **Python 3.10**.
->
-> Install required dependencies:
->
-> ```bash
-> pip install -r requirements.txt
-> ```
+- Python 3.10
+- MediaPipe 0.10.21
+- OpenCV 4.10.0.84
+- NumPy 1.26.4
+- Jupyter Notebook
+- VS Code
 
----
+## Installation
 
-> ## ▶️ Run
->
-> **Step 1 — Install dependencies**
-> ```bash
-> pip install -r requirements.txt
-> ```
->
-> **Step 2 — Open the notebook**
->
-> Open and run:
-> `Pose_Estimation_PushUp.ipynb`
->
-> **Step 3 — Execute**
->
-> Run all cells from top to bottom.
->
-> Press `q` to quit the webcam window.
+Clone the repository:
 
----
+```bash
+git clone https://github.com/Atefeh-Amjadian/Pose-Estimation.git
+cd Pose-Estimation/pushup_analyzer
+```
 
-> ## 📝 Notes
->
-> - Best results are obtained using a **side view** camera angle.
-> - Ensure the **full body** is visible in the frame.
-> - Good lighting improves pose detection accuracy.
+### Linux / macOS
 
----
+```bash
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-> ## 🛠 Troubleshooting (VS Code)
->
-> If the notebook kernel does not start or the webcam window does not open in **VS Code**,
-> install the kernel once using:
->
-> ```bash
-> python -m ipykernel install --user --name pushup_venv --display-name "Python 3.10 (pushup venv)"
-> ```
->
-> Then restart VS Code and select the newly created kernel.
->
-> **Note:**  
-> This step is usually **not required** when running the notebook in Jupyter Notebook
-> or other notebook environments.
+### Windows (PowerShell)
 
----
+```powershell
+py -3.10 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-> ## 🎓 Session
->
-> This project was implemented as part of  
-> **Session 21 – Pose Estimation**.
+## How to Run
+
+1. Open the `pushup_analyzer` folder in VS Code.
+2. Install the Python and Jupyter extensions.
+3. Open `Pose_Estimation_PushUp.ipynb`.
+4. Select the Python interpreter from `.venv` as the notebook kernel.
+5. Run all cells.
+6. Press `q` in the OpenCV window to exit.
+
+If the virtual environment is not listed as a kernel,
+activate it and run:
+
+```bash
+python -m ipykernel install --user --name pushup_venv --display-name "Python 3.10 (Push-Up)"
+```
+
+### Video Source
+
+Use the webcam:
+
+```python
+VIDEO_SOURCE = 0
+```
+
+Or provide a path to a local input video:
+
+```python
+VIDEO_SOURCE = "path/to/video.mp4"
+```
+
+## How It Works
+
+### 1. Pose Detection
+
+MediaPipe detects body landmarks in each video frame.
+
+### 2. Adaptive Side Selection
+
+The system selects the left or right body side based on
+landmark visibility.
+
+### 3. Angle Calculation
+
+- Elbow angle: Shoulder–Elbow–Wrist
+- Body angle: Shoulder–Hip–Knee
+
+### 4. Repetition Counting
+
+- Elbow angle below 90 degrees: DOWN stage.
+- Elbow angle above 160 degrees after DOWN: repetition completed.
+- The repetition is counted only if the position gate and
+  final body alignment check pass.
+
+### 5. Form Feedback
+
+A body angle of at least 160 degrees indicates good alignment
+according to the current heuristic.
+
+## Tips for Better Results
+
+- Position the camera at the side of the body.
+- Keep the entire body visible.
+- Use good lighting and a stable camera.
+- Avoid objects blocking the body landmarks.
+
+## Limitations
+
+- This is an educational computer vision prototype.
+- The system uses 2D landmarks and heuristic thresholds.
+- Camera position, lighting, and occlusion affect accuracy.
+- Form feedback does not evaluate the entire movement.
+- The system is not a replacement for a professional trainer.
+- Dependencies and pose initialization have been tested
+  on Ubuntu with Python 3.10.12.
+
+## Project Structure
+
+```text
+pushup_analyzer/
+├── Pose_Estimation_PushUp.ipynb
+├── requirements.txt
+├── README.md
+├── .gitignore
+└── assets/
+    ├── demo.jpg
+    └── demo.mp4
+```
+
+## Author
+
+Atefeh Amjadian
+
+Developed as part of Session 21 — Pose Estimation.
